@@ -1,0 +1,365 @@
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            color: #000;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 15px;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #00c2ff;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background-image: url(https://images.alphacoders.com/135/thumb-1920-1355129.jpeg);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            background: rgba(0,0,0,0.55);
+            color: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+
+        .hero-content a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: white;
+            color: black;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .hero-content a:hover {
+            background: #ddd;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 120px 20px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        section > .content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        /* BACKGROUNDS */
+        #about-BTS {
+            background-image: url(https://wallpapercave.com/wp/wp5640614.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        #awards {
+            background-image: url(https://upload.wikimedia.org/wikipedia/commons/0/0f/BTS_on_the_Billboard_Music_Awards_red_carpet%2C_1_May_2019.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        #members {
+            background-image: url(https://images.alphacoders.com/925/thumb-1920-925494.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        #popular-songs {
+            background-image: url(https://wallpapercave.com/wp/wp4965567.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        #comeback {
+            background-image: url(https://kpopofficial.com/wp-content/uploads/2026/01/BTS-5th-Album-2026.webp);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* SERVICES / BOXES */
+        .services {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .service-box {
+            background: rgba(255,255,255,0.85);
+            padding: 25px;
+            width: 250px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            color: black;
+            font-weight: bold;
+        }
+
+        /* MEMBERS CSS */
+        .members-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .member-card {
+            background: rgba(255,255,255,0.85);
+            border-radius: 15px;
+            overflow: hidden;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .member-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .member-card p {
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #000;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* VIDEO */
+        .video-container {
+            position: relative;
+            width: 80%;
+            max-width: 700px;
+            margin: 30px auto 0;
+            padding-bottom: 56.25%; /* 16:9 ratio */
+            height: 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE & TABLET */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 80px 15px;
+            }
+
+            .service-box, .member-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about-BTS">About BTS</a>
+    <a href="#awards">Awards</a>
+    <a href="#members">Members</a>
+    <a href="#popular-songs">Popular Songs</a>
+    <a href="#comeback">Comeback</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome</h1>
+        <p>We are BTS</p>
+        <a href="#about-BTS">More about BTS</a>
+    </div>
+</div>
+
+<section id="about-BTS">
+    <h2>About BTS</h2>
+    <div class="content">
+        <p>BTS (Bangtan Sonyeondan) is a globally famous seven-member South Korean K-pop group that debuted in 2013, known for their self-produced music, powerful performances, and meaningful lyrics addressing social issues like mental health and self-love. Members include Jin, SUGA, J-Hope, RM, Jimin, V, and Jungkook, with a massive fanbase called ARMY.</p>
+
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/Ya65AfxLesU?rel=0&modestbranding=1" 
+                title="BTS Video" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<section id="awards">
+    <h2>Awards</h2>
+    <div class="content services">
+        <div class="service-box">American Music Award for Artist of the Year 2021</div>
+        <div class="service-box">MTV Video Music Award for Best K-Pop Video 2019-2021</div>
+        <div class="service-box">Billboard Music Award for Top Social Artist since 2017</div>
+        <div class="service-box">MAMA Award for Song of the Year 2019-2021</div>
+        <div class="service-box">Golden Disc Award Album Division</div>
+    </div>
+</section>
+
+<section id="members">
+    <h2>Members</h2>
+    <div class="content members-container">
+        <div class="member-card">
+            <img src="https://images3.alphacoders.com/133/thumb-1920-1338951.jpeg" alt="Jin">
+            <p>Jin</p>
+        </div>
+        <div class="member-card">
+            <img src="https://i.pinimg.com/1200x/ef/71/b6/ef71b6aa3b52663f79aaed67342c847d.jpg" alt="SUGA">
+            <p>SUGA</p>
+        </div>
+        <div class="member-card">
+            <img src="https://i.pinimg.com/736x/1f/7d/52/1f7d528f8ed9bdb5044f46338b70ed1e.jpg" alt="J-Hope">
+            <p>J-Hope</p>
+        </div>
+        <div class="member-card">
+            <img src="https://i.pinimg.com/736x/53/4c/e1/534ce19cba7bb5de8b6dbb5f9dbb4225.jpg" alt="RM">
+            <p>RM</p>
+        </div>
+        <div class="member-card">
+            <img src="https://i.pinimg.com/1200x/44/42/7a/44427a480bb6b286b18f14f2aa1dbdde.jpg" alt="Jimin">
+            <p>Jimin</p>
+        </div>
+        <div class="member-card">
+            <img src="https://i.pinimg.com/1200x/1e/c7/ad/1ec7ad01aae21b8c83a004687fff5a2f.jpg" alt="V">
+            <p>V</p>
+        </div>
+        <div class="member-card">
+            <img src="https://i.pinimg.com/736x/f8/00/bf/f800bfa62a1cad3b3e04ecb6b311848d.jpg" alt="Jungkook">
+            <p>Jungkook</p>
+        </div>
+    </div>
+</section>
+
+<section id="popular-songs">
+    <h2>Popular Songs</h2>
+    <div class="content services">
+        <div class="service-box">Dynamite</div>
+        <div class="service-box">Butter</div>
+        <div class="service-box">Permission to Dance</div>
+        <div class="service-box">Life Goes On</div>
+        <div class="service-box">Boy With Luv</div>
+        <div class="service-box">Save Me</div>
+        <div class="service-box">Blood Sweat & Tears</div>
+    </div>
+</section>
+
+<section id="comeback">
+    <h2>Comeback</h2>
+    <div class="content">
+        <p>Stay tuned for more information</p>
+    </div>
+</section>
+
+<footer>
+    <p>You never walk alone...</p>
+</footer>
+
+</body>
+</html>
